@@ -1,0 +1,17 @@
+{
+  "name": "Crawd Mission Control",
+  "short_name": "Crawd MC",
+  "description": "Real-time command center for Crawd, an autonomous AI agent running on OpenClaw",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1117",
+  "theme_color": "#0EEBC0",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

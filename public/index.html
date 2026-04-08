@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Crawd Mission Control</title>
+
+  <!-- Metadata -->
+  <meta name="description" content="Real-time command center for Crawd, an autonomous AI agent running on OpenClaw">
+  <meta name="theme-color" content="#0EEBC0">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Crawd Mission Control">
+  <meta property="og:description" content="Real-time command center for Crawd, an autonomous AI agent running on OpenClaw">
+  <meta property="og:image" content="/favicon.png">
+  <meta property="og:site_name" content="Crawd Mission Control">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Crawd Mission Control">
+  <meta name="twitter:description" content="Real-time command center for Crawd, an autonomous AI agent running on OpenClaw">
+  <meta name="twitter:image" content="/favicon.png">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    /* Screen transition */
+    .screen-enter {
+      animation: screenFadeIn 0.3s ease forwards;
+    }
+    @keyframes screenFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="#/office" class="logo" style="text-decoration:none">
+          <span class="logo-icon">🦞</span>
+          <span class="logo-text">CRAWD</span>
+        </a>
+        <div class="logo-subtitle">MISSION CONTROL</div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <a href="#/office" class="nav-item" data-route="office">
+          <span class="nav-icon"><i data-lucide="monitor"></i></span>
+          <span class="nav-label">Office</span>
+          <span class="nav-badge" id="badge-office"></span>
+        </a>
+        <a href="#/activity" class="nav-item" data-route="activity">
+          <span class="nav-icon"><i data-lucide="activity"></i></span>
+          <span class="nav-label">Activity</span>
+          <span class="nav-badge" id="badge-activity"></span>
+        </a>
+        <a href="#/calendar" class="nav-item" data-route="calendar">
+          <span class="nav-icon"><i data-lucide="calendar"></i></span>
+          <span class="nav-label">Calendar</span>
+          <span class="nav-badge" id="badge-calendar"></span>
+        </a>
+        <a href="#/team" class="nav-item" data-route="team">
+          <span class="nav-icon"><i data-lucide="users"></i></span>
+          <span class="nav-label">Team</span>
+          <span class="nav-badge" id="badge-team">0</span>
+        </a>
+        <a href="#/memories" class="nav-item" data-route="memories">
+          <span class="nav-icon"><i data-lucide="brain"></i></span>
+          <span class="nav-label">Memories</span>
+          <span class="nav-badge" id="badge-memories"></span>
+        </a>
+        <a href="#/docs" class="nav-item" data-route="docs">
+          <span class="nav-icon"><i data-lucide="file-text"></i></span>
+          <span class="nav-label">Docs</span>
+          <span class="nav-badge" id="badge-docs"></span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="agent-status">
+          <span class="status-dot status-active"></span>
+          <span class="status-label">Crawd Online</span>
+        </div>
+        <div class="uptime" id="uptime">Uptime: 0h 0m</div>
+      </div>
+    </aside>
+
+    <!-- Mobile overlay backdrop -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+          <h1 class="header-title" id="header-title">Tasks</h1>
+        </div>
+        <div class="header-right">
+          <div class="header-stats" id="header-stats">
+            <div class="stat">
+              <span class="stat-value" id="stat-in-progress">0</span>
+              <span class="stat-label">In Progress</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="stat-next-cron">—</span>
+              <span class="stat-label">Next Cron</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="stat-agents">0</span>
+              <span class="stat-label">Agents</span>
+            </div>
+          </div>
+          <div class="header-gateway">
+            <span class="status-dot status-active" id="gateway-status-dot" title="Gateway status"></span>
+            <span style="font-size:11px;color:var(--text-muted)">GW</span>
+          </div>
+          <div class="clock" id="clock">00:00:00</div>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="content" id="content">
+        <!-- Screens render here -->
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/calendar.js"></script>
+  <script src="/js/team.js"></script>
+  <script src="/js/memories.js"></script>
+  <script src="/js/activity.js"></script>
+  <script src="/js/docs.js"></script>
+  <script src="/js/office.js"></script>
+</body>
+</html>

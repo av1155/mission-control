@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Login — Crawd Mission Control</title>
+  <meta name="theme-color" content="#0EEBC0">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+
+  <!-- Fonts — same as main SPA -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- Reset --- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-primary: #0B1117;
+      --bg-card: rgba(20, 27, 34, 0.85);
+      --border-subtle: rgba(14, 235, 192, 0.15);
+      --border-card: rgba(255, 255, 255, 0.06);
+      --accent-teal: #0EEBC0;
+      --accent-teal-dim: rgba(14, 235, 192, 0.3);
+      --accent-red: #E84855;
+      --text-primary: #E8ECF1;
+      --text-secondary: #8B95A5;
+      --text-muted: #5A6577;
+      --font-display: 'JetBrains Mono', monospace;
+      --font-body: 'Space Grotesk', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-image: radial-gradient(rgba(14, 235, 192, 0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    /* --- Login card container --- */
+    .login-wrapper {
+      width: 100%;
+      max-width: 380px;
+    }
+
+    /* --- Header / logo --- */
+    .login-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .logo-icon {
+      font-size: 48px;
+      display: block;
+      filter: drop-shadow(0 0 12px rgba(14, 235, 192, 0.4));
+      margin-bottom: 8px;
+    }
+
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--text-primary);
+    }
+
+    .logo-subtitle {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 6px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* --- Glass card --- */
+    .login-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 32px 28px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow:
+        0 0 30px rgba(0, 0, 0, 0.4),
+        0 0 1px rgba(14, 235, 192, 0.1);
+    }
+
+    /* --- Error message --- */
+    .error-message {
+      display: none;
+      margin-bottom: 20px;
+      padding: 10px 14px;
+      border-left: 3px solid var(--accent-red);
+      background: rgba(232, 72, 85, 0.1);
+      border-radius: 0 8px 8px 0;
+      color: #F5A0A7;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .error-message.visible {
+      display: block;
+    }
+
+    /* --- Form --- */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 14px;
+      background: rgba(11, 17, 23, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-input:focus {
+      border-color: rgba(14, 235, 192, 0.5);
+      box-shadow: 0 0 0 3px rgba(14, 235, 192, 0.1);
+    }
+
+    .form-input[type="password"] {
+      font-family: var(--font-display);
+      letter-spacing: 2px;
+    }
+
+    /* --- Submit button --- */
+    .btn-login {
+      width: 100%;
+      padding: 12px 16px;
+      margin-top: 4px;
+      background: var(--accent-teal);
+      color: #0B1117;
+      border: none;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-login:hover {
+      background: #12FFD4;
+      box-shadow: 0 0 20px rgba(14, 235, 192, 0.35);
+    }
+
+    .btn-login:active {
+      transform: scale(0.98);
+    }
+
+    .btn-login:focus-visible {
+      outline: 2px solid var(--accent-teal);
+      outline-offset: 2px;
+    }
+
+    .btn-login:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* --- Footer / version --- */
+    .login-footer {
+      text-align: center;
+      margin-top: 24px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+
+    /* --- Responsive --- */
+    @media (max-width: 420px) {
+      .login-card {
+        padding: 24px 20px;
+      }
+
+      .logo-text {
+        font-size: 24px;
+        letter-spacing: 3px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-wrapper">
+    <!-- Logo header -->
+    <div class="login-header">
+      <span class="logo-icon">&#x1F99E;</span>
+      <div class="logo-text">CRAWD</div>
+      <div class="logo-subtitle">Mission Control</div>
+    </div>
+
+    <!-- Login card -->
+    <div class="login-card">
+      <div class="error-message" id="error-message"></div>
+
+      <form id="login-form" action="/login" method="POST">
+        <div class="form-group">
+          <label for="username" class="form-label">Username</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            class="form-input"
+            autocomplete="username"
+            required
+            autofocus
+            placeholder="admin"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            class="form-input"
+            autocomplete="current-password"
+            required
+            placeholder="&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;"
+          >
+        </div>
+
+        <button type="submit" class="btn-login" id="btn-login">Sign In</button>
+      </form>
+    </div>
+
+    <div class="login-footer">Crawd Mission Control</div>
+  </div>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const errorEl = document.getElementById('error-message');
+    const btnLogin = document.getElementById('btn-login');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorEl.classList.remove('visible');
+      btnLogin.disabled = true;
+      btnLogin.textContent = 'Signing in...';
+
+      const formData = new URLSearchParams(new FormData(form));
+
+      try {
+        const res = await fetch('/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: formData,
+          redirect: 'manual',
+        });
+
+        if (res.type === 'opaqueredirect' || res.status === 302 || res.status === 303) {
+          // Successful login — follow redirect
+          window.location.href = '/';
+          return;
+        }
+
+        // Parse error response
+        let errorText = 'Invalid credentials.';
+        const contentType = res.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          const data = await res.json();
+          errorText = data.error || errorText;
+        }
+
+        errorEl.textContent = errorText;
+        errorEl.classList.add('visible');
+      } catch (err) {
+        errorEl.textContent = 'Connection error. Please try again.';
+        errorEl.classList.add('visible');
+      } finally {
+        btnLogin.disabled = false;
+        btnLogin.textContent = 'Sign In';
+      }
+    });
+  </script>
+</body>
+</html>
